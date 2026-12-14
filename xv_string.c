@@ -9,10 +9,10 @@ int str_init(String *str) {
 
   str->data = malloc(sizeof(char));
   if (str->data == NULL) {
-    str->size = str->cap = 0;
+    str->len = str->cap = 0;
     return -1;
   }
-  str->size = 0;
+  str->len = 0;
   str->cap = 1;
 
   return 0;
@@ -25,7 +25,7 @@ void str_destroy(String *str) {
   free(str->data);
 
   str->data = NULL;
-  str->size = str->cap = 0;
+  str->len = str->cap = 0;
 }
 
 int str_init_from_cstr(String *str, const char *cstr) {
@@ -49,8 +49,32 @@ int str_init_from_cstr(String *str, const char *cstr) {
   }
   str->data[i] = '\0';
 
-  str->size = cstr_cap - 1; // excludes '\0'
+  str->len = cstr_cap - 1; // excludes '\0'
   str->cap = cstr_cap;
+
+  return 0;
+}
+
+int str_reserve(String *str, size_t size) {
+  if (str == NULL) {
+    return -1;
+  }
+  if (size <= str->cap) {
+    return 0;
+  }
+  if (str->data == NULL) {
+    if (str_init(str) != 0) {
+      return -1;
+    }
+    return 0;
+  }
+
+  char *new_str = realloc(str->data, size);
+  if (new_str == NULL) {
+    return -1;
+  }
+  str->data = new_str;
+  str->cap = size;
 
   return 0;
 }
