@@ -10,7 +10,7 @@ typedef struct {
 } String;
 
 int str_init(String *str);
-void str_free(String *str);
+void str_destroy(String *str);
 
 size_t str_len(const char *cstr);
 

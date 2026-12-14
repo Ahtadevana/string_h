@@ -9,6 +9,7 @@ int str_init(String *str) {
 
   str->data = malloc(sizeof(char));
   if (str->data == NULL) {
+    str->size = str->cap = 0;
     return -1;
   }
   str->size = 0;
@@ -17,15 +18,14 @@ int str_init(String *str) {
   return 0;
 }
 
-void str_free(String *str) {
+void str_destroy(String *str) {
   if (str == NULL) {
     return;
   }
   free(str->data);
 
   str->data = NULL;
-  str->size = 0;
-  str->cap = 0;
+  str->size = str->cap = 0;
 }
 
 size_t str_len(const char *cstr) {
