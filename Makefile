@@ -7,13 +7,16 @@ CFLAGS = -std=c11 -Wall -Wextra -Werror \
 
 TARGET = main
 
-.PHONY = trun clean
+.PHONY = crun clean run
 
 $(TARGET): $(SRC)
 	$(CC) $(SRC) -o $(TARGET) $(CFLAGS)
 
-trun:
+crun:
 	$(CC) $(SRC) -o $(TARGET) $(CFLAGS) && ./$(TARGET)
+
+run:
+	./$(TARGET)
 
 clean:
 	rm -f $(TARGET)
