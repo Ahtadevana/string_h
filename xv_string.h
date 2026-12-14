@@ -12,6 +12,8 @@ typedef struct {
 int str_init(String *str);
 void str_destroy(String *str);
 
+int str_init_from_cstr(String *str, const char *cstr);
+
 size_t str_len(const char *cstr);
 
 #endif /* ifndef XV_STRING_H */
