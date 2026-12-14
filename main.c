@@ -1,11 +1,16 @@
 #include "xv_string.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 int main() {
+  char *unsafe = malloc(sizeof(char));
+  unsafe[0] = 'A';
+
   String s = {
-      .data = NULL,
+      .data = unsafe,
+      .len = 1,
   };
 
   printf("%p: %zu, %zu\n", s.data, s.len, s.cap);

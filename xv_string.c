@@ -12,6 +12,8 @@ int str_init(String *str) {
     str->len = str->cap = 0;
     return -1;
   }
+  str->data[str->len] = '\0';
+
   str->len = 0;
   str->cap = 1;
 
@@ -73,6 +75,9 @@ int str_reserve(String *str, size_t size) {
   if (new_str == NULL) {
     return -1;
   }
+  new_str[str->len] = '\0'; // just to make sure
+                            // assuming .len is also accurate
+
   str->data = new_str;
   str->cap = size;
 
