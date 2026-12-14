@@ -7,13 +7,17 @@ CFLAGS = -std=c11 -Wall -Wextra -Werror \
 
 TARGET = main
 
-.PHONY = crun clean run
+.PHONY = crun debug run clean
 
 $(TARGET): $(SRC)
 	$(CC) $(SRC) -o $(TARGET) $(CFLAGS)
 
 crun:
 	$(CC) $(SRC) -o $(TARGET) $(CFLAGS) && ./$(TARGET)
+
+debug:
+	$(CC) $(SRC) $(CFLAGS) -o $(TARGET) -g \
+		&& gdb $(TARGET) -tui
 
 run:
 	./$(TARGET)
