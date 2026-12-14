@@ -17,6 +17,17 @@ int str_init(String *str) {
   return 0;
 }
 
+void str_free(String *str) {
+  if (str == NULL) {
+    return;
+  }
+  free(str->data);
+
+  str->data = NULL;
+  str->size = 0;
+  str->cap = 0;
+}
+
 size_t str_len(const char *cstr) {
   if (cstr == NULL) {
     return 0;
