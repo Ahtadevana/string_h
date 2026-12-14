@@ -1,5 +1,21 @@
 #include "xv_string.h"
 #include <stddef.h>
+#include <stdlib.h>
+
+int str_init(String *str) {
+  if (str == NULL || str->data != NULL) {
+    return -1;
+  }
+
+  str->data = malloc(sizeof(char));
+  if (str->data == NULL) {
+    return -1;
+  }
+  str->size = 0;
+  str->cap = 1;
+
+  return 0;
+}
 
 size_t str_len(const char *cstr) {
   if (cstr == NULL) {

@@ -9,6 +9,8 @@ typedef struct {
   size_t cap;
 } String;
 
+int str_init(String *str);
+
 size_t str_len(const char *cstr);
 
 #endif /* ifndef XV_STRING_H */
