@@ -15,6 +15,8 @@ void str_destroy(String *str);
 int str_init_from_cstr(String *str, const char *cstr);
 int str_reserve(String *str, size_t size);
 
+int str_shrink_to_fit(String *str);
+
 size_t str_len(const char *cstr);
 
 #endif /* ifndef XV_STRING_H */

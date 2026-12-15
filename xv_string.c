@@ -84,6 +84,27 @@ int str_reserve(String *str, size_t size) {
   return 0;
 }
 
+int str_shrink_to_fit(String *str) {
+  if (str == NULL) {
+    return -1;
+  }
+  if (str->data == NULL) {
+    return 0;
+  }
+  if ((str->len + 1) == str->cap) {
+    return 0;
+  }
+
+  char *new_str = realloc(str->data, str->len + 1);
+  if (new_str == NULL) {
+    return -1;
+  }
+  str->data = new_str;
+  str->cap = str->len + 1;
+
+  return 0;
+}
+
 size_t str_len(const char *cstr) {
   if (cstr == NULL) {
     return 0;
