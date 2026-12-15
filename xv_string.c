@@ -107,7 +107,7 @@ int str_shrink_to_fit(String *str) {
 }
 
 int str_append(String *str, const char *cstr) {
-  if (str == NULL || str->data != NULL) {
+  if (str == NULL || str->data == NULL) {
     return -1;
   }
   if (cstr == NULL) {
@@ -131,12 +131,12 @@ int str_append(String *str, const char *cstr) {
 
     str->cap = new_cap;
   }
+
   size_t i = str->len;
   while (*cstr != '\0') {
     str->data[i++] = *(cstr++);
   }
   str->data[i] = '\0';
-
   str->len += cstr_len;
 
   return 0;
