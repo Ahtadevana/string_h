@@ -22,4 +22,6 @@ int str_insert(String *str, size_t index, const char cchar);
 
 size_t str_len(const char *cstr);
 
+int _str_init_from_cchar(String *str, const char cchar);
+
 #endif /* ifndef XV_STRING_H */

@@ -1,4 +1,5 @@
 #include "xv_string.h"
+
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -142,6 +143,7 @@ int str_append(String *str, const char *cstr) {
   return 0;
 }
 
+// TODO: prevent length == cap post inserting (realloc not implemented)
 int str_insert(String *str, size_t index, const char cchar) {
   if (str == NULL) {
     return -1;
@@ -150,7 +152,22 @@ int str_insert(String *str, size_t index, const char cchar) {
     if (index != 0) {
       return -1;
     }
+    if (_str_init_from_cchar(str, cchar) != 0) {
+      return -1;
+    }
+    return 0;
   }
+
+  if (index > str->len) {
+    return -1;
+  }
+  size_t shift_idx = str->len;
+  for (; shift_idx > index; --shift_idx) {
+    str->data[shift_idx] = str->data[shift_idx - 1];
+  }
+  str->data[shift_idx] = cchar;
+  str->data[++str->len] = '\0'; // increment and put null terminator
+
   return 0;
 }
 
@@ -164,4 +181,22 @@ size_t str_len(const char *cstr) {
     cstr++;
   }
   return size;
+}
+
+// private
+int _str_init_from_cchar(String *str, const char cchar) {
+  if (str == NULL) {
+    return 0;
+  }
+  str->data = malloc(sizeof(char) * 2);
+  if (str->data == NULL) {
+    return -1;
+  }
+  str->data[0] = cchar;
+  str->data[1] = '\0';
+
+  str->len = 1;
+  str->cap = 2;
+
+  return 0;
 }
