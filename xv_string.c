@@ -77,7 +77,7 @@ int str_reserve(String *str, size_t size) {
     return -1;
   }
   new_str[str->len] = '\0'; // just to make sure
-                            // assuming .len is also accurate
+                            // assuming .len is not corrupted
 
   str->data = new_str;
   str->cap = size;
@@ -139,6 +139,18 @@ int str_append(String *str, const char *cstr) {
   str->data[i] = '\0';
   str->len += cstr_len;
 
+  return 0;
+}
+
+int str_insert(String *str, size_t index, const char cchar) {
+  if (str == NULL) {
+    return -1;
+  }
+  if (str->data == NULL) {
+    if (index != 0) {
+      return -1;
+    }
+  }
   return 0;
 }
 

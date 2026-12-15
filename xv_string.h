@@ -11,12 +11,14 @@ typedef struct {
 
 int str_init(String *str);
 int str_init_from_cstr(String *str, const char *cstr);
+
 void str_destroy(String *str);
 
 int str_reserve(String *str, size_t size);
 int str_shrink_to_fit(String *str);
 
 int str_append(String *str, const char *cstr);
+int str_insert(String *str, size_t index, const char cchar);
 
 size_t str_len(const char *cstr);
 
