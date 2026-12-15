@@ -1,5 +1,6 @@
 #include "xv_string.h"
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 
 int str_init(String *str) {
@@ -101,6 +102,42 @@ int str_shrink_to_fit(String *str) {
   }
   str->data = new_str;
   str->cap = str->len + 1;
+
+  return 0;
+}
+
+int str_append(String *str, const char *cstr) {
+  if (str == NULL || str->data != NULL) {
+    return -1;
+  }
+  if (cstr == NULL) {
+    return -1;
+  }
+
+  size_t cstr_len = str_len(cstr);
+
+  if (str->len + cstr_len >= str->cap) {
+    if (str->cap > SIZE_MAX / 2) {
+      return -1;
+    }
+
+    const size_t new_cap = str->cap * 2;
+
+    char *new_str = realloc(str->data, new_cap);
+    if (new_str == NULL) {
+      return -1;
+    }
+    str->data = new_str;
+
+    str->cap = new_cap;
+  }
+  size_t i = str->len;
+  while (*cstr != '\0') {
+    str->data[i++] = *(cstr++);
+  }
+  str->data[i] = '\0';
+
+  str->len += cstr_len;
 
   return 0;
 }
