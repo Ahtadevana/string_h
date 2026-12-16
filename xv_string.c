@@ -186,6 +186,24 @@ int str_insert(String *str, size_t index, const char cchar) {
   return 0;
 }
 
+int str_remove(String *str, size_t index) {
+  if (str == NULL || str->data == NULL) {
+    return -1;
+  }
+  if (str->len == 0) {
+    return -1;
+  }
+  if (index >= str->len) {
+    return -1;
+  }
+  for (size_t shift_idx = index; shift_idx < str->len; ++shift_idx) {
+    str->data[shift_idx] = str->data[shift_idx + 1];
+  }
+  str->len--;
+
+  return 0;
+}
+
 size_t str_len(const char *cstr) {
   if (cstr == NULL) {
     return 0;
