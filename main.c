@@ -8,8 +8,6 @@ int main() {
 
   str_init_from_cstr(&s, "ervii");
 
-  str_reserve(&s, 1024);
-
   int err = str_insert(&s, 0, 'X');
   err = str_len(s.data);
 

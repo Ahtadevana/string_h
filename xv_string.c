@@ -143,7 +143,6 @@ int str_append(String *str, const char *cstr) {
   return 0;
 }
 
-// TODO: prevent length == cap post inserting (realloc not implemented)
 int str_insert(String *str, size_t index, const char cchar) {
   if (str == NULL) {
     return -1;
@@ -161,6 +160,22 @@ int str_insert(String *str, size_t index, const char cchar) {
   if (index > str->len) {
     return -1;
   }
+  if (str->len + 1 == str->cap) {
+    if (str->cap > SIZE_MAX / 2) {
+      return -1;
+    }
+
+    const size_t new_cap = str->cap * 2;
+
+    char *new_str = realloc(str->data, new_cap);
+    if (new_str == NULL) {
+      return -1;
+    }
+    str->data = new_str;
+
+    str->cap = new_cap;
+  }
+
   size_t shift_idx = str->len;
   for (; shift_idx > index; --shift_idx) {
     str->data[shift_idx] = str->data[shift_idx - 1];
