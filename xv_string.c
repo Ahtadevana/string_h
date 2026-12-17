@@ -204,6 +204,19 @@ int str_remove(String *str, size_t index) {
   return 0;
 }
 
+int str_clear(String *str) {
+  if (str == NULL || str->data == NULL) {
+    return -1;
+  }
+  if (str->len == 0) {
+    return -1;
+  }
+  str->data[0] = '\0';
+  str->len = 0;
+
+  return 0;
+}
+
 size_t str_len(const char *cstr) {
   if (cstr == NULL) {
     return 0;

@@ -20,6 +20,7 @@ int str_shrink_to_fit(String *str);
 int str_append(String *str, const char *cstr);
 int str_insert(String *str, size_t index, const char cchar);
 int str_remove(String *str, size_t index);
+int str_clear(String *str);
 
 size_t str_len(const char *cstr);
 
