@@ -2,17 +2,22 @@
 
 #include <assert.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 int main() {
   String s = {0};
 
-  str_init_from_cstr(&s, "ervii");
+  assert(str_remove(NULL, 0) != 0);
+  assert(str_remove(&s, 0) != 0);
 
-  int err = str_insert(&s, 0, 'X');
-  err = str_len(s.data);
+  str_init_from_cstr(&s, "Xer");
+  assert(str_remove(&s, 1024) != 0);
+
+  int err = str_remove(&s, 1);
+  err = str_remove(&s, 1);
 
   printf("%d\n", err);
-  printf("%s\n", s.data);
+  printf("%s: %zu - %zu\n", s.data, s.len, s.cap);
 
   str_destroy(&s);
   return 0;

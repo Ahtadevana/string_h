@@ -218,7 +218,7 @@ size_t str_len(const char *cstr) {
 
 // private
 int _str_init_from_cchar(String *str, const char cchar) {
-  if (str == NULL) {
+  if (str == NULL || str->data != NULL) {
     return 0;
   }
   str->data = malloc(sizeof(char) * 2);
