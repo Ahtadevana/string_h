@@ -6,11 +6,17 @@
 
 int main() {
   String s = {0};
-  str_init_from_cstr(&s, "X");
+  assert(str_append(NULL, NULL) == -1);
+  assert(str_append(&s, NULL) == -1);
 
-  str_reserve(&s, 1024);
+  assert(str_append(&s, "") == 0);
 
-  str_append(&s, "ervii is sucha cutie :3");
+  assert(str_append(&s, "Xer") == 0);
+  assert(str_append(&s, "v") == 0);
+  assert(str_append(&s, "i") == 0);
+  assert(str_append(&s, "i") == 0);
+  assert(str_append(&s, "i") == 0);
+  assert(str_append(&s, ".") == 0);
 
   printf("%s, %zu, %zu\n", s.data, s.len, s.cap);
 

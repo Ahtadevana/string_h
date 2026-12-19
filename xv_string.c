@@ -124,17 +124,24 @@ int str_shrink_to_fit(String *str) {
 }
 
 int str_append(String *str, const char *cstr) {
-  if (str == NULL || str->data == NULL) {
+  if (str == NULL) {
     return -1;
   }
   if (cstr == NULL) {
     return -1;
   }
   if (strlen(cstr) == 0) {
-    return -1;
+    return 0;
   }
 
   const size_t cstr_len = str_len(cstr);
+
+  if (str->data == NULL) {
+    const size_t init_cap = cstr_len + 1;
+    if (str_init_cap(str, init_cap) != 0) {
+      return -1;
+    }
+  }
 
   if (str->len + cstr_len >= str->cap) {
     if (str->cap > SIZE_MAX - cstr_len) {
