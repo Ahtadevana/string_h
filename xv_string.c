@@ -3,7 +3,6 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <string.h>
 
 int str_init(String *str) {
   if (str == NULL || str->data != NULL) {
@@ -160,7 +159,7 @@ int str_append(String *str, const char *cstr) {
   if (cstr == NULL) {
     return -1;
   }
-  if (strlen(cstr) == 0) {
+  if (str_len(cstr) == 0) {
     return 0;
   }
 
