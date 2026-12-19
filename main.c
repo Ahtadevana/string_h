@@ -7,14 +7,16 @@
 int main() {
   String s = {0};
 
-  assert(str_insert(&s, 1, 'X') == -1);
+  assert(str_remove(NULL, 0) == -1);
+  assert(str_remove(&s, 0) == -1);
 
-  str_init_from_cstr(&s, "evii");
+  str_init_from_cstr(&s, "Xervii");
 
-  assert(str_insert(&s, 1024, 'X') == -1);
-
-  assert(str_insert(&s, 1, 'r') == 0);
-  assert(str_insert(&s, 0, 'X') == 0);
+  assert(str_remove(&s, 1024) == -1);
+  assert(str_remove(&s, 5) == 0);
+  assert(str_remove(&s, 0) == 0);
+  assert(str_remove(&s, 0) == 0);
+  assert(str_remove(&s, 0) == 0);
 
   printf("%s, %zu, %zu\n", s.data, s.len, s.cap);
 

@@ -253,8 +253,11 @@ int str_remove(String *str, size_t index) {
   if (index >= str->len) {
     return -1;
   }
-  for (size_t shift_idx = index; shift_idx < str->len; ++shift_idx) {
+  size_t shift_idx = index;
+
+  while (shift_idx < str->len) {
     str->data[shift_idx] = str->data[shift_idx + 1];
+    shift_idx++;
   }
   str->len--;
 
