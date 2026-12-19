@@ -79,6 +79,7 @@ int str_init_cap(String *str, size_t cap) {
   return 0;
 }
 
+// TODO: spotted pointless allocation without size on NULL
 int str_reserve(String *str, size_t size) {
   if (str == NULL) {
     return -1;
@@ -87,7 +88,7 @@ int str_reserve(String *str, size_t size) {
     return 0;
   }
   if (str->data == NULL) {
-    if (str_init(str) != 0) {
+    if (str_init_cap(str, size) != 0) {
       return -1;
     }
     return 0;
@@ -97,8 +98,6 @@ int str_reserve(String *str, size_t size) {
   if (new_str == NULL) {
     return -1;
   }
-  new_str[str->len] = '\0'; // just to make sure
-                            // assuming .len is not corrupted
 
   str->data = new_str;
   str->cap = size;
