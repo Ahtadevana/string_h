@@ -14,7 +14,7 @@ int str_init(String *str) {
     str->len = str->cap = 0;
     return -1;
   }
-  str->data[str->len] = '\0';
+  str->data[0] = '\0';
 
   str->len = 0;
   str->cap = 1;
@@ -117,20 +117,8 @@ int str_append(String *str, const char *cstr) {
 
   size_t cstr_len = str_len(cstr);
 
+  // TODO: accommodate realloc in smaller strings. Doubling wont usually help
   if (str->len + cstr_len >= str->cap) {
-    if (str->cap > SIZE_MAX / 2) {
-      return -1;
-    }
-
-    const size_t new_cap = str->cap * 2;
-
-    char *new_str = realloc(str->data, new_cap);
-    if (new_str == NULL) {
-      return -1;
-    }
-    str->data = new_str;
-
-    str->cap = new_cap;
   }
 
   size_t i = str->len;

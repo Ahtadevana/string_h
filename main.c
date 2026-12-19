@@ -7,18 +7,13 @@
 int main() {
   String s = {0};
 
-  assert(str_remove(NULL, 0) != 0);
-  assert(str_remove(&s, 0) != 0);
+  assert(str_init(NULL) == -1);
+  assert(str_init(&s) == 0);
+  assert(str_init(&s) == -1);
 
-  str_init_from_cstr(&s, "Xer");
-  assert(str_remove(&s, 1024) != 0);
-
-  int err = str_remove(&s, 1);
-  err = str_remove(&s, 1);
-
-  printf("%d\n", err);
-  printf("%s: %zu - %zu\n", s.data, s.len, s.cap);
+  printf("%s, %zu, %zu\n", s.data, s.len, s.cap);
 
   str_destroy(&s);
+
   return 0;
 }
