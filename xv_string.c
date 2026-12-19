@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 
 int str_init(String *str) {
   if (str == NULL || str->data != NULL) {
@@ -129,11 +130,24 @@ int str_append(String *str, const char *cstr) {
   if (cstr == NULL) {
     return -1;
   }
+  if (strlen(cstr) == 0) {
+    return -1;
+  }
 
-  size_t cstr_len = str_len(cstr);
+  const size_t cstr_len = str_len(cstr);
 
-  // TODO: accommodate realloc in smaller strings. Doubling wont usually help
   if (str->len + cstr_len >= str->cap) {
+    if (str->cap > SIZE_MAX - cstr_len) {
+      return -1;
+    }
+    const size_t new_cap = str->cap + cstr_len;
+
+    char *new_str = realloc(str->data, new_cap);
+    if (new_str == NULL) {
+      return -1;
+    }
+    str->data = new_str;
+    str->cap = new_cap;
   }
 
   size_t i = str->len;
