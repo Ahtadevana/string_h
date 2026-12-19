@@ -201,22 +201,25 @@ int str_insert(String *str, size_t index, const char cchar) {
   if (str == NULL) {
     return -1;
   }
+
   if (str->data == NULL) {
     if (index != 0) {
       return -1;
     }
-    // TODO: one character init
+    if (str_init_from_cchar(str, cchar) != 0) {
+      return -1;
+    }
     return 0;
   }
 
   if (index > str->len) {
     return -1;
   }
+
   if (str->len + 1 == str->cap) {
     if (str->cap > SIZE_MAX / 2) {
       return -1;
     }
-
     const size_t new_cap = str->cap * 2;
 
     char *new_str = realloc(str->data, new_cap);
@@ -228,12 +231,14 @@ int str_insert(String *str, size_t index, const char cchar) {
     str->cap = new_cap;
   }
 
-  size_t shift_idx = str->len;
-  for (; shift_idx > index; --shift_idx) {
+  size_t shift_idx = str->len + 1;
+
+  while (shift_idx > index) {
     str->data[shift_idx] = str->data[shift_idx - 1];
+    shift_idx--;
   }
   str->data[shift_idx] = cchar;
-  str->data[++str->len] = '\0'; // increment and put null terminator
+  str->len++;
 
   return 0;
 }
