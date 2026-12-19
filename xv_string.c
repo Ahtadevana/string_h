@@ -59,6 +59,26 @@ int str_init_from_cstr(String *str, const char *cstr) {
   return 0;
 }
 
+int str_init_cap(String *str, size_t cap) {
+  if (str == NULL || str->data != NULL) {
+    return -1;
+  }
+  if (cap == 0) {
+    return -1;
+  }
+
+  str->data = malloc(cap);
+  if (str->data == NULL) {
+    return -1;
+  }
+  str->data[0] = '\0';
+
+  str->len = 0;
+  str->cap = cap;
+
+  return 0;
+}
+
 int str_reserve(String *str, size_t size) {
   if (str == NULL) {
     return -1;
