@@ -79,7 +79,6 @@ int str_init_cap(String *str, size_t cap) {
   return 0;
 }
 
-// TODO: spotted pointless allocation without size on NULL
 int str_reserve(String *str, size_t size) {
   if (str == NULL) {
     return -1;
@@ -106,11 +105,8 @@ int str_reserve(String *str, size_t size) {
 }
 
 int str_shrink_to_fit(String *str) {
-  if (str == NULL) {
+  if (str == NULL || str->data == NULL) {
     return -1;
-  }
-  if (str->data == NULL) {
-    return 0;
   }
   if ((str->len + 1) == str->cap) {
     return 0;
