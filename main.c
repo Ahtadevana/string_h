@@ -7,18 +7,16 @@
 int main() {
   String s = {0};
 
-  assert(str_remove(NULL, 0) == -1);
-  assert(str_remove(&s, 0) == -1);
+  assert(str_clear(NULL) == -1);
+  assert(str_clear(&s) == 0);
 
   str_init_from_cstr(&s, "Xervii");
 
-  assert(str_remove(&s, 1024) == -1);
-  assert(str_remove(&s, 5) == 0);
-  assert(str_remove(&s, 0) == 0);
-  assert(str_remove(&s, 0) == 0);
-  assert(str_remove(&s, 0) == 0);
+  assert(str_clear(&s) == 0);
+  assert(str_clear(&s) == 0);
 
-  printf("%s, %zu, %zu\n", s.data, s.len, s.cap);
+  printf("=============\n%p\n", s.data);
+  printf("%s, %zu, %zu\n=============\n", s.data, s.len, s.cap);
 
   str_destroy(&s);
 

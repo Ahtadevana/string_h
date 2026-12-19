@@ -265,11 +265,11 @@ int str_remove(String *str, size_t index) {
 }
 
 int str_clear(String *str) {
-  if (str == NULL || str->data == NULL) {
+  if (str == NULL) {
     return -1;
   }
-  if (str->len == 0) {
-    return -1;
+  if (str->data == NULL || str->len == 0) {
+    return 0;
   }
   str->data[0] = '\0';
   str->len = 0;
