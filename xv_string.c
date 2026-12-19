@@ -60,6 +60,28 @@ int str_init_from_cstr(String *str, const char *cstr) {
   return 0;
 }
 
+int str_init_from_cchar(String *str, const char cchar) {
+  if (str == NULL || str->data != NULL) {
+    return -1;
+  }
+  if (cchar == '\0') {
+    return -1;
+  }
+  const size_t init_cap = sizeof(char) + 1;
+
+  str->data = malloc(init_cap);
+  if (str->data == NULL) {
+    return -1;
+  }
+  str->data[0] = cchar;
+  str->data[1] = '\0';
+
+  str->len = 1;
+  str->cap = init_cap;
+
+  return 0;
+}
+
 int str_init_cap(String *str, size_t cap) {
   if (str == NULL || str->data != NULL) {
     return -1;
@@ -183,9 +205,7 @@ int str_insert(String *str, size_t index, const char cchar) {
     if (index != 0) {
       return -1;
     }
-    if (_str_init_from_cchar(str, cchar) != 0) {
-      return -1;
-    }
+    // TODO: one character init
     return 0;
   }
 
@@ -259,22 +279,4 @@ size_t str_len(const char *cstr) {
     cstr++;
   }
   return size;
-}
-
-// private
-int _str_init_from_cchar(String *str, const char cchar) {
-  if (str == NULL || str->data != NULL) {
-    return 0;
-  }
-  str->data = malloc(sizeof(char) * 2);
-  if (str->data == NULL) {
-    return -1;
-  }
-  str->data[0] = cchar;
-  str->data[1] = '\0';
-
-  str->len = 1;
-  str->cap = 2;
-
-  return 0;
 }

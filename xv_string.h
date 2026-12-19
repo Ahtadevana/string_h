@@ -11,6 +11,7 @@ typedef struct {
 
 int str_init(String *str);
 int str_init_from_cstr(String *str, const char *cstr);
+int str_init_from_cchar(String *str, const char cchar);
 int str_init_cap(String *str, size_t cap);
 
 void str_destroy(String *str);
@@ -24,7 +25,5 @@ int str_remove(String *str, size_t index);
 int str_clear(String *str);
 
 size_t str_len(const char *cstr);
-
-int _str_init_from_cchar(String *str, const char cchar);
 
 #endif /* ifndef XV_STRING_H */
