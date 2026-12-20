@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 
 int str_init(String *str) {
   if (str == NULL || str->data != NULL) {
@@ -47,11 +48,7 @@ int str_init_from_cstr(String *str, const char *cstr) {
     return -1;
   }
 
-  size_t i = 0;
-  while (*cstr != '\0') {
-    str->data[i++] = *(cstr++);
-  }
-  str->data[i] = '\0';
+  memcpy(str->data, cstr, cstr_cap);
 
   str->len = cstr_cap - 1; // excludes '\0'
   str->cap = cstr_cap;
