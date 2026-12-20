@@ -4,18 +4,21 @@
 #include <stdio.h>
 
 int main() {
-  String s = {0};
+  String x = {0};
+  String y = {0};
+  String z = {0};
 
-  str_init_from_cstr(&s, "XXerXviiX");
+  str_init_from_cchar(&x, 'A');
+  str_init_from_cchar(&y, 'B');
+  str_init_from_cchar(&z, 'B');
 
-  str_remove(&s, 0);
-  str_remove(&s, 3);
-  str_remove(&s, 6);
+  printf("%d\n", str_compare(&x, &y));
+  printf("%d\n", str_compare(&y, &x));
+  printf("%d\n", str_compare(&y, &z));
 
-  printf("=============\n%p\n", s.data);
-  printf("%s, %zu, %zu\n=============\n", s.data, s.len, s.cap);
-
-  str_destroy(&s);
+  str_destroy(&x);
+  str_destroy(&y);
+  str_destroy(&z);
 
   return 0;
 }

@@ -261,6 +261,19 @@ int str_clear(String *str) {
   return 0;
 }
 
+// idk about the error return values for this.
+int str_compare(String *str_a, String *str_b) {
+  if (str_a == NULL || str_b == NULL) {
+    return 0;
+  }
+  if (str_a->data == NULL || str_b->data == NULL) {
+    return 0;
+  }
+  const size_t shortest_len = str_a->len < str_b->len ? str_a->len : str_b->len;
+
+  return memcmp(str_a->data, str_b->data, shortest_len);
+}
+
 size_t str_len(const char *cstr) {
   if (cstr == NULL) {
     return 0;

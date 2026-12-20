@@ -24,6 +24,8 @@ int str_insert(String *str, size_t index, const char cchar);
 int str_remove(String *str, size_t index);
 int str_clear(String *str);
 
+int str_compare(String *str_a, String *str_b);
+
 size_t str_len(const char *cstr);
 
 #endif /* ifndef XV_STRING_H */
