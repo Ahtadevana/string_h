@@ -183,11 +183,7 @@ int str_append(String *str, const char *cstr) {
     str->cap = new_cap;
   }
 
-  size_t i = str->len;
-  while (*cstr != '\0') {
-    str->data[i++] = *(cstr++);
-  }
-  str->data[i] = '\0';
+  memcpy(&str->data[str->len], cstr, cstr_len + 1);
   str->len += cstr_len;
 
   return 0;

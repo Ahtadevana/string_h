@@ -7,8 +7,9 @@
 int main() {
   String s = {0};
 
-  str_init_from_cstr(&s, "Xervii");
-  str_init_from_cstr(&s, "Rawr");
+  str_append(&s, "Xer");
+  str_append(&s, "vii");
+  str_append(&s, " is so gay");
 
   printf("=============\n%p\n", s.data);
   printf("%s, %zu, %zu\n=============\n", s.data, s.len, s.cap);
