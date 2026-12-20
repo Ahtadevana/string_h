@@ -223,13 +223,9 @@ int str_insert(String *str, size_t index, const char cchar) {
     str->cap = new_cap;
   }
 
-  size_t shift_idx = str->len + 1;
+  memmove(&str->data[index + 1], &str->data[index], (str->len + 1) - index);
+  str->data[index] = cchar;
 
-  while (shift_idx > index) {
-    str->data[shift_idx] = str->data[shift_idx - 1];
-    shift_idx--;
-  }
-  str->data[shift_idx] = cchar;
   str->len++;
 
   return 0;
