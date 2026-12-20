@@ -241,12 +241,8 @@ int str_remove(String *str, size_t index) {
   if (index >= str->len) {
     return -1;
   }
-  size_t shift_idx = index;
 
-  while (shift_idx < str->len) {
-    str->data[shift_idx] = str->data[shift_idx + 1];
-    shift_idx++;
-  }
+  memmove(&str->data[index], &str->data[index + 1], str->len - index);
   str->len--;
 
   return 0;

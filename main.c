@@ -2,18 +2,15 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <stdlib.h>
 
 int main() {
   String s = {0};
 
-  str_init_from_cstr(&s, "vi");
+  str_init_from_cstr(&s, "XXerXviiX");
 
-  str_insert(&s, 0, 'r');
-  str_insert(&s, 0, 'e');
-  str_insert(&s, 0, 'X');
-
-  str_insert(&s, 5, 'i');
+  str_remove(&s, 0);
+  str_remove(&s, 3);
+  str_remove(&s, 6);
 
   printf("=============\n%p\n", s.data);
   printf("%s, %zu, %zu\n=============\n", s.data, s.len, s.cap);
