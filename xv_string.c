@@ -274,6 +274,41 @@ int str_compare(String *str_a, String *str_b) {
   return memcmp(str_a->data, str_b->data, shortest_len);
 }
 
+int str_search(const String *str, const char *substr, char **found_ptr) {
+  if (str == NULL || str->data == NULL) {
+    return -1;
+  }
+  if (substr == NULL) {
+    return -1;
+  }
+  if (found_ptr == NULL) {
+    return -1;
+  }
+
+  const size_t substr_len = str_len(substr);
+  if (substr_len == 0 || substr_len > str->len) {
+    return -1;
+  }
+
+  char *found = NULL;
+  for (size_t i = 0; i <= str->len - substr_len; ++i) {
+    for (size_t j = 0; j < substr_len; ++j) {
+      if (str->data[i + j] != substr[j]) {
+        break;
+      }
+      if (j == substr_len - 1) {
+        found = &str->data[i];
+      }
+    }
+  }
+  if (found == NULL) {
+    return -1;
+  }
+  *found_ptr = found;
+
+  return 0;
+}
+
 size_t str_len(const char *cstr) {
   if (cstr == NULL) {
     return 0;

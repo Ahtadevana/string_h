@@ -4,21 +4,21 @@
 #include <stdio.h>
 
 int main() {
-  String x = {0};
-  String y = {0};
-  String z = {0};
+  String s = {0};
 
-  str_init_from_cchar(&x, 'A');
-  str_init_from_cchar(&y, 'B');
-  str_init_from_cchar(&z, 'B');
+  str_init_from_cstr(&s, "Xervii");
 
-  printf("%d\n", str_compare(&x, &y));
-  printf("%d\n", str_compare(&y, &x));
-  printf("%d\n", str_compare(&y, &z));
+  assert(str_find(NULL, NULL, NULL) == -1);
+  assert(str_find(&s, NULL, NULL) == -1);
+  assert(str_find(&s, "Xer", NULL) == -1);
 
-  str_destroy(&x);
-  str_destroy(&y);
-  str_destroy(&z);
+  char *res = NULL;
+  assert(str_find(&s, "Xer", &res) == 0);
+  assert(str_find(&s, "erv", &res) == 0);
+  assert(str_find(&s, "", &res) == -1);
+  assert(str_find(&s, "\0", &res) == -1);
+  assert(str_find(&s, "iiN", &res) == -1);
 
+  str_destroy(&s);
   return 0;
 }
