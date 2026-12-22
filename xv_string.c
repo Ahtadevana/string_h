@@ -12,7 +12,6 @@ int str_init(String *str) {
 
   str->data = malloc(sizeof(char));
   if (str->data == NULL) {
-    str->len = str->cap = 0;
     return -1;
   }
   str->data[0] = '\0';
@@ -21,16 +20,6 @@ int str_init(String *str) {
   str->cap = 1;
 
   return 0;
-}
-
-void str_destroy(String *str) {
-  if (str == NULL) {
-    return;
-  }
-  free(str->data);
-
-  str->data = NULL;
-  str->len = str->cap = 0;
 }
 
 int str_init_from_cstr(String *str, const char *cstr) {
@@ -96,6 +85,16 @@ int str_init_cap(String *str, size_t cap) {
   str->cap = cap;
 
   return 0;
+}
+
+void str_destroy(String *str) {
+  if (str == NULL) {
+    return;
+  }
+  free(str->data);
+
+  str->data = NULL;
+  str->len = str->cap = 0;
 }
 
 int str_reserve(String *str, size_t size) {
