@@ -25,7 +25,7 @@ int str_remove(String *str, size_t index);
 int str_clear(String *str);
 
 int str_compare(String *str_a, String *str_b);
-int str_search(const String *str, const char *substr, char **found_ptr);
+char *str_find(const String *str, const char *substr);
 
 size_t str_len(const char *cstr);
 

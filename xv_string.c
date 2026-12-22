@@ -274,20 +274,17 @@ int str_compare(String *str_a, String *str_b) {
   return memcmp(str_a->data, str_b->data, shortest_len);
 }
 
-int str_search(const String *str, const char *substr, char **found_ptr) {
+char *str_find(const String *str, const char *substr) {
   if (str == NULL || str->data == NULL) {
-    return -1;
+    return NULL;
   }
   if (substr == NULL) {
-    return -1;
-  }
-  if (found_ptr == NULL) {
-    return -1;
+    return NULL;
   }
 
   const size_t substr_len = str_len(substr);
   if (substr_len == 0 || substr_len > str->len) {
-    return -1;
+    return NULL;
   }
 
   char *found = NULL;
@@ -301,12 +298,8 @@ int str_search(const String *str, const char *substr, char **found_ptr) {
       }
     }
   }
-  if (found == NULL) {
-    return -1;
-  }
-  *found_ptr = found;
 
-  return 0;
+  return found;
 }
 
 size_t str_len(const char *cstr) {

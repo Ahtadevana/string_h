@@ -8,16 +8,13 @@ int main() {
 
   str_init_from_cstr(&s, "Xervii");
 
-  assert(str_find(NULL, NULL, NULL) == -1);
-  assert(str_find(&s, NULL, NULL) == -1);
-  assert(str_find(&s, "Xer", NULL) == -1);
+  assert(str_find(NULL, NULL) == NULL);
+  assert(str_find(&s, NULL) == NULL);
+  assert(str_find(NULL, "T") == NULL);
 
-  char *res = NULL;
-  assert(str_find(&s, "Xer", &res) == 0);
-  assert(str_find(&s, "erv", &res) == 0);
-  assert(str_find(&s, "", &res) == -1);
-  assert(str_find(&s, "\0", &res) == -1);
-  assert(str_find(&s, "iiN", &res) == -1);
+  assert(str_find(&s, "ervis") == NULL);
+  assert(str_find(&s, "XXX") == NULL);
+  assert(str_find(&s, "Xervii") != NULL);
 
   str_destroy(&s);
   return 0;
