@@ -6,7 +6,7 @@
 int main() {
   String s = {0};
 
-  assert(str_init_from_cstr(&s, "") == 0);
+  assert(str_init_from_cchar(&s, '\0') == 0);
 
   str_destroy(&s);
 
