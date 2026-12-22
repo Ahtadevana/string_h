@@ -302,6 +302,33 @@ char *str_find(const String *str, const char *substr) {
   return found;
 }
 
+int str_clone(String *restrict dst, String *restrict src) {
+  if (dst == src) {
+    return -1;
+  }
+  if (dst == NULL || src == NULL) {
+    return -1;
+  }
+  if (src->data == NULL) {
+    return -1;
+  }
+
+  if (dst->data != NULL) {
+    free(dst);
+  }
+
+  dst->data = malloc(src->len + 1);
+  if (dst->data == NULL) {
+    return -1;
+  }
+  memcpy(dst->data, src->data, src->len + 1);
+
+  dst->len = src->len;
+  dst->cap = src->len + 1;
+
+  return 0;
+}
+
 size_t str_len(const char *cstr) {
   if (cstr == NULL) {
     return 0;
