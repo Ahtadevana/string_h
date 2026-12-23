@@ -142,6 +142,8 @@ int str_shrink_to_fit(String *str) {
   return 0;
 }
 
+// TODO: [ADVANCED] consider making str_append() handle self
+//                  aliasing/overlapping memory
 int str_append(String *str, const char *cstr) {
   if (str == NULL) {
     return -1;
@@ -149,25 +151,20 @@ int str_append(String *str, const char *cstr) {
   if (cstr == NULL) {
     return -1;
   }
-  if (str_len(cstr) == 0) {
+  const size_t cstr_len = str_len(cstr);
+  if (cstr_len == 0) {
     return 0;
   }
 
-  const size_t cstr_len = str_len(cstr);
-
   if (str->data == NULL) {
-    const size_t init_cap = cstr_len + 1;
-
-    if (str_init_cap(str, init_cap) != 0) {
-      return -1;
-    }
+    return str_init_from_cstr(str, cstr);
   }
 
+  if (str->len > SIZE_MAX - cstr_len - 1) {
+    return -1;
+  }
   if (str->len + cstr_len >= str->cap) {
-    if (str->cap > SIZE_MAX - cstr_len) {
-      return -1;
-    }
-    const size_t new_cap = str->cap + cstr_len;
+    const size_t new_cap = str->len + cstr_len + 1;
 
     char *new_str = realloc(str->data, new_cap);
     if (new_str == NULL) {

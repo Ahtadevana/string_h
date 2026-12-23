@@ -6,10 +6,16 @@
 int main() {
   String s = {0};
 
-  str_init_from_cstr(&s, "Xervii");
+  assert(str_append(&s, "Xer") == 0);
+  assert(str_append(&s, "") == 0);
+  assert(str_append(&s, "vii") == 0);
 
-  printf("%zu", str_len(s.data));
-  printf("%s: %zu %zu\n", s.data, s.len, s.cap);
+  assert(str_append(NULL, "vii") == -1);
+  assert(str_append(&s, NULL) == -1);
+
+  assert(str_append(&s, " is so gay") == 0);
+
+  printf("%s: %zu, %zu\n", s.data, s.len, s.cap);
 
   str_destroy(&s);
 
