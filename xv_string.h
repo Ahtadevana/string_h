@@ -16,7 +16,7 @@ int str_init_cap(String *str, size_t cap);
 
 void str_destroy(String *str);
 
-int str_reserve(String *str, size_t size);
+int str_reserve(String *str, size_t new_cap);
 int str_shrink_to_fit(String *str);
 
 int str_append(String *str, const char *cstr);

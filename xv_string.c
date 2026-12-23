@@ -104,10 +104,7 @@ int str_reserve(String *str, size_t new_cap) {
     return 0;
   }
   if (str->data == NULL) {
-    if (str_init_cap(str, new_cap) != 0) {
-      return -1;
-    }
-    return 0;
+    return str_init_cap(str, new_cap);
   }
 
   char *new_str = realloc(str->data, new_cap);
