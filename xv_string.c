@@ -261,7 +261,7 @@ int str_clear(String *str) {
 }
 
 // idk about the error return values for this.
-int str_compare(String *str_a, String *str_b) {
+int str_compare(const String *str_a, const String *str_b) {
   if (str_a == NULL || str_b == NULL) {
     return 0;
   }
@@ -273,7 +273,7 @@ int str_compare(String *str_a, String *str_b) {
   return memcmp(str_a->data, str_b->data, shortest_len);
 }
 
-char *str_find(const String *str, const char *substr) {
+const char *str_find(const String *str, const char *substr) {
   if (str == NULL || str->data == NULL) {
     return NULL;
   }
@@ -297,10 +297,10 @@ char *str_find(const String *str, const char *substr) {
       }
     }
   }
-  return found;
+  return (const char *)found;
 }
 
-int str_clone(String *restrict dst, String *restrict src) {
+int str_clone(String *restrict dst, const String *restrict src) {
   if (dst == src) {
     return -1;
   }

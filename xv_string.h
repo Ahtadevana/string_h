@@ -24,9 +24,9 @@ int str_insert(String *str, size_t index, const char cchar);
 int str_remove(String *str, size_t index);
 int str_clear(String *str);
 
-int str_compare(String *str_a, String *str_b);
-char *str_find(const String *str, const char *substr);
-int str_clone(String *dst, String *src);
+int str_compare(const String *str_a, const String *str_b);
+const char *str_find(const String *str, const char *substr);
+int str_clone(String *dst, const String *src);
 
 size_t str_len(const char *cstr);
 
