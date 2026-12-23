@@ -101,27 +101,26 @@ void str_destroy(String *str) {
   str->len = str->cap = 0;
 }
 
-int str_reserve(String *str, size_t size) {
+int str_reserve(String *str, size_t new_cap) {
   if (str == NULL) {
     return -1;
   }
-  if (size <= str->cap) {
+  if (new_cap <= str->cap) {
     return 0;
   }
   if (str->data == NULL) {
-    if (str_init_cap(str, size) != 0) {
+    if (str_init_cap(str, new_cap) != 0) {
       return -1;
     }
     return 0;
   }
 
-  char *new_str = realloc(str->data, size);
+  char *new_str = realloc(str->data, new_cap);
   if (new_str == NULL) {
     return -1;
   }
-
   str->data = new_str;
-  str->cap = size;
+  str->cap = new_cap;
 
   return 0;
 }
@@ -135,7 +134,6 @@ int str_shrink_to_fit(String *str) {
   }
   if (str->len == 0) {
     str_destroy(str);
-
     return 0;
   }
   if ((str->len + 1) == str->cap) {
@@ -167,6 +165,7 @@ int str_append(String *str, const char *cstr) {
 
   if (str->data == NULL) {
     const size_t init_cap = cstr_len + 1;
+
     if (str_init_cap(str, init_cap) != 0) {
       return -1;
     }
@@ -227,8 +226,8 @@ int str_insert(String *str, size_t index, const char cchar) {
   }
 
   memmove(&str->data[index + 1], &str->data[index], (str->len + 1) - index);
-  str->data[index] = cchar;
 
+  str->data[index] = cchar;
   str->len++;
 
   return 0;
@@ -236,9 +235,6 @@ int str_insert(String *str, size_t index, const char cchar) {
 
 int str_remove(String *str, size_t index) {
   if (str == NULL || str->data == NULL) {
-    return -1;
-  }
-  if (str->len == 0) {
     return -1;
   }
   if (index >= str->len) {
@@ -301,7 +297,6 @@ char *str_find(const String *str, const char *substr) {
       }
     }
   }
-
   return found;
 }
 
@@ -337,6 +332,7 @@ size_t str_len(const char *cstr) {
     return 0;
   }
   size_t size = 0;
+
   while (*cstr != '\0') {
     size++;
     cstr++;
