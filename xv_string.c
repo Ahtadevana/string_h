@@ -50,15 +50,10 @@ int str_init_from_cchar(String *str, const char cchar) {
     return -1;
   }
   if (cchar == '\0') {
-    if (str_init(str) != 0) {
-      return -1;
-    }
-    return 0;
+    return str_init(str);
   }
 
-  const size_t init_cap = sizeof(char) + 1;
-
-  str->data = malloc(init_cap);
+  str->data = malloc(2);
   if (str->data == NULL) {
     return -1;
   }
@@ -66,7 +61,7 @@ int str_init_from_cchar(String *str, const char cchar) {
   str->data[1] = '\0';
 
   str->len = 1;
-  str->cap = init_cap;
+  str->cap = 2;
 
   return 0;
 }
