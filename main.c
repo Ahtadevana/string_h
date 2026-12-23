@@ -8,8 +8,7 @@ int main() {
 
   str_init_from_cstr(&s, "Xervii");
 
-  str_remove(&s, 0);
-
+  printf("%zu", str_len(s.data));
   printf("%s: %zu %zu\n", s.data, s.len, s.cap);
 
   str_destroy(&s);

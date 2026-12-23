@@ -333,9 +333,8 @@ size_t str_len(const char *cstr) {
   }
   size_t size = 0;
 
-  while (*cstr != '\0') {
+  while (*(cstr++) != '\0') {
     size++;
-    cstr++;
   }
   return size;
 }
