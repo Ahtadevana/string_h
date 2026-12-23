@@ -184,15 +184,15 @@ int str_insert(String *str, size_t index, const char cchar) {
   if (str == NULL) {
     return -1;
   }
+  if (cchar == '\0') {
+    return -1;
+  }
 
   if (str->data == NULL) {
     if (index != 0) {
       return -1;
     }
-    if (str_init_from_cchar(str, cchar) != 0) {
-      return -1;
-    }
-    return 0;
+    return str_init_from_cchar(str, cchar);
   }
 
   if (index > str->len) {
@@ -210,7 +210,6 @@ int str_insert(String *str, size_t index, const char cchar) {
       return -1;
     }
     str->data = new_str;
-
     str->cap = new_cap;
   }
 
