@@ -4,20 +4,19 @@
 #include <stdio.h>
 
 int main() {
-  String s = {0};
+  String x = {0};
+  String y = {0};
 
-  assert(str_append(&s, "Xer") == 0);
-  assert(str_append(&s, "") == 0);
-  assert(str_append(&s, "vii") == 0);
+  str_init_from_cstr(&x, "A");
+  str_init_from_cstr(&y, "");
 
-  assert(str_append(NULL, "vii") == -1);
-  assert(str_append(&s, NULL) == -1);
+  int res = 0;
+  str_compare(&x, &y, &res);
 
-  assert(str_append(&s, " is so gay") == 0);
+  printf("%d\n", res);
 
-  printf("%s: %zu, %zu\n", s.data, s.len, s.cap);
-
-  str_destroy(&s);
+  str_destroy(&x);
+  str_destroy(&y);
 
   return 0;
 }

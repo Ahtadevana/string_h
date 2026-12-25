@@ -248,17 +248,24 @@ int str_clear(String *str) {
   return 0;
 }
 
-// idk about the error return values for this.
-int str_compare(const String *str_a, const String *str_b) {
-  if (str_a == NULL || str_b == NULL) {
-    return 0;
-  }
-  if (str_a->data == NULL || str_b->data == NULL) {
-    return 0;
+int str_compare(const String *str_a, const String *str_b, int *res) {
+  if (str_a == NULL || str_b == NULL || res == NULL) {
+    return -1;
   }
   const size_t shortest_len = str_a->len < str_b->len ? str_a->len : str_b->len;
 
-  return memcmp(str_a->data, str_b->data, shortest_len);
+  if (str_a->len == str_b->len) {
+    *res = memcmp(str_a->data, str_b->data, shortest_len);
+
+    return 0;
+  }
+  if (str_a->len < str_b->len) {
+    *res = -1;
+  } else {
+    *res = 1;
+  }
+
+  return 0;
 }
 
 const char *str_find(const String *str, const char *substr) {
