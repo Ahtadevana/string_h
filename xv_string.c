@@ -306,7 +306,7 @@ const char *str_find(const String *str, const char *substr) {
   return found;
 }
 
-int str_clone(String *restrict dst, const String *restrict src) {
+int str_clone(String *dst, const String *src) {
   if (dst == src) {
     return -1;
   }
@@ -314,17 +314,21 @@ int str_clone(String *restrict dst, const String *restrict src) {
     return -1;
   }
   if (src->data == NULL) {
+    if (dst->data != NULL) {
+      str_destroy(dst);
+    }
+    return 0;
+  }
+
+  char *buf = malloc(src->len + 1);
+  if (buf == NULL) {
     return -1;
   }
-
-  if (dst->data != NULL) {
-    free(dst);
-  }
-
-  dst->data = malloc(src->len + 1);
   if (dst->data == NULL) {
-    return -1;
+    str_destroy(dst);
   }
+  dst->data = buf;
+
   memcpy(dst->data, src->data, src->len + 1);
 
   dst->len = src->len;

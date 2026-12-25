@@ -5,18 +5,16 @@
 
 int main() {
   String x = {0};
+  String y = {0};
 
-  str_init_from_cstr(&x, "AAABBBAAA");
+  str_init_from_cstr(&x, "Xervii");
 
-  const char *substr = str_find(&x, "");
+  str_clone(&y, &x);
 
-  if (substr == NULL) {
-    printf("%p\n", substr);
-  } else {
-    printf("%s\n", substr);
-  }
+  printf("%s : %s\n", x.data, y.data);
 
   str_destroy(&x);
+  str_destroy(&y);
 
   return 0;
 }
