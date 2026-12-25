@@ -5,15 +5,18 @@
 
 int main() {
   String x = {0};
-  String y = {0};
 
-  int res = 0;
-  str_compare(&x, &y, &res);
+  str_init_from_cstr(&x, "AAABBBAAA");
 
-  printf("%d\n", res);
+  const char *substr = str_find(&x, "");
+
+  if (substr == NULL) {
+    printf("%p\n", substr);
+  } else {
+    printf("%s\n", substr);
+  }
 
   str_destroy(&x);
-  str_destroy(&y);
 
   return 0;
 }

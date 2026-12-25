@@ -284,7 +284,10 @@ const char *str_find(const String *str, const char *substr) {
   }
 
   const size_t substr_len = str_len(substr);
-  if (substr_len == 0 || substr_len > str->len) {
+  if (substr_len == 0) {
+    return str->data;
+  }
+  if (substr_len > str->len) {
     return NULL;
   }
 
@@ -296,10 +299,11 @@ const char *str_find(const String *str, const char *substr) {
       }
       if (j == substr_len - 1) {
         found = &str->data[i];
+        return found;
       }
     }
   }
-  return (const char *)found;
+  return found;
 }
 
 int str_clone(String *restrict dst, const String *restrict src) {
