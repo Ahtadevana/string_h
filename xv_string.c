@@ -252,11 +252,18 @@ int str_compare(const String *str_a, const String *str_b, int *res) {
   if (str_a == NULL || str_b == NULL || res == NULL) {
     return -1;
   }
-  const size_t shortest_len = str_a->len < str_b->len ? str_a->len : str_b->len;
 
-  if (str_a->len == str_b->len) {
+  const size_t shortest_len = str_a->len < str_b->len ? str_a->len : str_b->len;
+  if (shortest_len > 0) {
     *res = memcmp(str_a->data, str_b->data, shortest_len);
 
+    if (*res != 0) {
+      return 0;
+    }
+  }
+
+  if (str_a->len == str_b->len) {
+    *res = 0;
     return 0;
   }
   if (str_a->len < str_b->len) {
